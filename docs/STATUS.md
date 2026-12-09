@@ -1,6 +1,6 @@
 # Porobook status
 
-**Last verified: 2026-12-09** against `main` @ `bbf796b` (last code commit 2026-10-07) and the live site.
+**Last verified: 2026-12-09** against `main` @ `00708c2` (Section B code commits, from the Windows PC) and the live site.
 
 This is the one page that says where the project is. Update it at the end of every working session. The older audits (`beta-readiness.md`, `v1-audit.md`, `audit-report.md`) are history; this page wins when they disagree.
 
@@ -11,7 +11,7 @@ This is the one page that says where the project is. Update it at the end of eve
 
 ## Where we are in one paragraph
 
-The product is built. The web app (public booking, provider dashboard, onboarding wizard, Stripe Connect payouts, invite-only beta gate) is deployed and auto-deploys from `main`. What stands between today and a real provider taking a real deposit is almost all account and infrastructure work, not features: the live site still runs on Clerk's development instance and Stripe test mode, and several production services were unfinished at the last recorded check. Nobody has touched the code since 2026-10-07.
+The product is built. The web app (public booking, provider dashboard, onboarding wizard, Stripe Connect payouts, invite-only beta gate) is deployed and auto-deploys from `main`. What stands between today and a real provider taking a real deposit is almost all account and infrastructure work, not features: the live site still runs on Clerk's development instance and Stripe test mode, and several production services were unfinished at the last recorded check. The short code list (Section B) was worked on 2026-12-09; two items remain, B3 and the B6 merge.
 
 ## What was checked on 2026-12-09
 
@@ -24,6 +24,19 @@ The product is built. The web app (public booking, provider dashboard, onboardin
 | `/explore`, `/dashboard`, a provider page | Redirect to `/?invite=required`, so the site is in **invite-only mode** |
 | `/privacy`, `/terms` | 200 |
 | Clerk key served by the live site | `pk_test_...`, so production is still on the **Clerk development instance** |
+
+Second pass the same day, from the Windows PC:
+
+| Check | Result |
+|---|---|
+| PC clone | Clean, fast-forwarded to `main`, env files copied in, commit email set for this repo |
+| Type check (web, worker, shared) and web tests | Green at `00708c2`, 94 of 94 tests |
+| Production deploy of `00708c2` | Live. `/` 200 |
+| `https://porobook.com/api/health` | 200, `status: degraded`, database `ok`, cache `not_configured`, queue `not_configured` |
+| Local Redis on the PC | None (no Memurai, no `redis-server` in WSL Ubuntu). The worker and the reminder queue cannot run locally until one is installed |
+| GitHub Actions | Not seen. `gh` is not installed on the PC |
+
+The health result proves A3 and A4 from the outside: production has no `REDIS_URL`/`REDIS_TOKEN` and no `QUEUE_REDIS_URL`, so there is no rate limiting and no reminder is being scheduled.
 
 Not checked (no access from this session): the Vercel environment variable list, the Railway worker, Upstash, Resend, Twilio, R2 and Sentry dashboards, GitHub Actions results, and anything on the Windows PC. Items below that depend on those are marked **unverified** and carry the last known state from the 2026-09-25 playbook note.
 
@@ -42,11 +55,11 @@ Every P0 from `beta-readiness.md` (2026-02-22) that was a code problem is fixed.
 | C3 cache invalidation on profile change | Fixed |
 | C4 undocumented env vars | Fixed in both `.env` examples |
 | C5 avatar size limit | Fixed, 5 MB |
-| D4 health endpoint | Exists, checks the database only |
+| D4 health endpoint | Reports database, cache Redis and queue Redis. Only a database failure returns 503 |
 | B1 rate limiting off without Redis | **Still true by design.** It fails open. Production must have Upstash set |
 | C2 duplicate tip race | **Open.** `Payment` has an index on `(appointmentId, type)` but no unique constraint |
-| C6 dependency vulnerabilities | **Not re-run** |
-| D5 worker type check in CI | **Open.** CI checks `web` and `shared` only |
+| C6 dependency vulnerabilities | Re-run 2026-12-09, see B6 |
+| D5 worker type check in CI | Fixed 2026-12-09 |
 
 ## Close-out list for beta
 
@@ -56,8 +69,8 @@ Ordered. Section A is yours to do in dashboards (a coding session cannot do it).
 
 - [ ] **A1. Clerk production instance.** The live site serves a `pk_test_` key. Create the production instance for porobook.com, add its CNAME records in Vercel DNS, put the live keys in Vercel, and add the session token template `{"publicMetadata": "{{user.public_metadata}}"}` (the onboarding gate in `middleware.ts` reads it). Dev-instance users do not carry over.
 - [ ] **A2. Stripe live.** The Stripe account was not activated as of 2026-09-25. It needs a business entity, EIN, bank account and identity check. If an umbrella LLC already exists, that part is done and only the EIN, bank link and a DBA for "PoroBook" remain. Then: complete the Connect platform profile, create two webhook endpoints at `https://porobook.com/api/webhooks/stripe` (one for the platform, one with "Listen to events on Connected accounts"), and set `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET` in Vercel. Events: `checkout.session.completed`, `checkout.session.expired`, `charge.refunded`, `account.updated`.
-- [ ] **A3. Upstash Redis for production** (unverified; the old dev database stopped resolving). Set `REDIS_URL` and `REDIS_TOKEN` in Vercel. Without it there is no rate limiting and no availability cache.
-- [ ] **A4. Worker on Railway** (unverified; prepared but not deployed as of 2026-09-25). `railway login`, `railway up`, add a Railway Redis, set the worker's env from `apps/worker/.env.example`, and set `QUEUE_REDIS_URL` in Vercel to the same Redis. Without the worker no reminder, follow-up, export or retry runs, and a slot abandoned at checkout stays blocked: the worker's cleanup job is what cancels unpaid `PENDING_PAYMENT` bookings after an hour.
+- [ ] **A3. Upstash Redis for production** (confirmed missing 2026-12-09: health reports cache `not_configured`). Done when health shows `cache: ok`. Set `REDIS_URL` and `REDIS_TOKEN` in Vercel. Without it there is no rate limiting and no availability cache.
+- [ ] **A4. Worker on Railway** (queue Redis confirmed missing in Vercel 2026-12-09: health reports queue `not_configured`; the worker itself is still unverified). Health shows `queue: ok` once `QUEUE_REDIS_URL` is set. `railway login`, `railway up`, add a Railway Redis, set the worker's env from `apps/worker/.env.example`, and set `QUEUE_REDIS_URL` in Vercel to the same Redis. Without the worker no reminder, follow-up, export or retry runs, and a slot abandoned at checkout stays blocked: the worker's cleanup job is what cancels unpaid `PENDING_PAYMENT` bookings after an hour.
 - [ ] **A5. Resend domain** (unverified). Verify porobook.com in the Resend dashboard, set `EMAIL_FROM=bookings@porobook.com` in Vercel and Railway. Without it booking emails are only logged.
 - [ ] **A6. R2 CORS** (unverified). Add `https://porobook.com` to the bucket's allowed origins, or portfolio, cover and avatar uploads fail in production.
 - [ ] **A7. Sentry DSN** (unverified). `NEXT_PUBLIC_SENTRY_DSN` in Vercel, `SENTRY_DSN` in Railway.
@@ -66,15 +79,15 @@ Ordered. Section A is yours to do in dashboards (a coding session cannot do it).
 
 ### B. Code (short, none of it is a new feature)
 
-- [ ] **B1.** `scripts/pre-launch-check.sh` checks `NEXT_PUBLIC_STRIPE_PUBLIC_KEY`; the app uses `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`. The Stripe check fails on a correct setup. Fix the name, and rename the banner from NailBook.
-- [ ] **B2.** Make missing Redis loud in production: `/api/health` should report cache and queue state, and a production boot without `REDIS_URL` should log an error to Sentry instead of silently running with no rate limit.
-- [ ] **B3.** Unique constraint that prevents two TIP payments for one appointment (migration).
-- [ ] **B4.** Add `pnpm --filter worker exec tsc --noEmit` to CI.
-- [ ] **B5.** Worker reconnect on Neon idle disconnect ("Server has closed the connection"); retry wrapper around Prisma calls in the jobs.
-- [ ] **B5a.** `apps/worker/src/jobs/cleanup.ts` cancels stale bookings with a bulk update and writes no `AppointmentEvent`, which breaks the event-log rule. Write the event per appointment.
-- [ ] **B6.** Run `pnpm audit`, patch what has a fix.
-- [ ] **B7.** Confirm CI is green on `main` (two framer-motion type errors in `PageTransition.tsx` and `EmptyState.tsx` were seen locally in September).
-- [ ] **B8.** Hide `/dashboard/notifications` from the nav for beta if it is still linked (recorded decision).
+- [x] **B1.** `scripts/pre-launch-check.sh` now checks `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` and the banner says Porobook (`1730abc`). `docs/deployment-guide.md` had the same wrong name and is fixed.
+- [x] **B2.** `/api/health` reports `cache` and `queue` as `ok`, `not_configured` or `error`, and a production boot without Redis logs an error and sends it to Sentry (`90aaa10`). The Sentry half only shows once A7 is done.
+- [ ] **B3.** Unique constraint that prevents two TIP payments for one appointment (migration). **Not started, needs an owner decision.** It has to be a partial unique index (one `TIP` per appointment while `PENDING` or `COMPLETED`), which Prisma's schema cannot express, so the migration is hand-written SQL. It also needs a shadow database that is not production (none exists on the PC), a check that production has no duplicate tips already, and someone to run `prisma migrate deploy` against production: the Vercel build does not run migrations.
+- [x] **B4.** CI type checks the worker (`a2b4f68`).
+- [x] **B5.** Worker jobs use `apps/worker/src/db.ts`, a Prisma client that retries a query twice after a dropped connection (`791212a`). Type checked only; not yet run against a real Neon idle disconnect, so watch the Railway logs for `[db] Connection dropped, retrying` after A4.
+- [x] **B5a.** The cleanup job cancels each stale booking in its own transaction and writes a `cancel` event with actor `system` (`0d17789`). Type checked only; first real run is after A4.
+- [ ] **B6.** `pnpm audit --prod` on 2026-12-09: 382 advisories (12 critical, 187 high), over half of them in `apps/mobile`. Branch `deps/security-patch` (`5fba339`) moves web to next 15.5.29, `@clerk/nextjs` 6.39.11, `@sentry/nextjs` 10.78.0, AWS SDK 3.1188 and isomorphic-dompurify 3.19, all inside the existing version ranges; type check, tests and a production build pass on it. **Not merged**: it changes the framework and the auth library on the live site, so look at the Vercel preview first. Still open after the merge: transitive axios (through `postmark`, which the code no longer uses), undici (through `expo-server-sdk`), and everything in `apps/mobile`.
+- [x] **B7.** The two framer-motion type errors are fixed (`e2a0ef8`); they only appear in a full monorepo install, which is what CI does, so CI was probably red before. Type check is green locally. The Actions result itself has not been seen.
+- [x] **B8.** The Notifications item is out of the dashboard nav (`00708c2`). The page still exists at its URL.
 - [ ] **B9.** A way to set `isVerified` without Prisma Studio open on a call is nice to have, not required for five providers.
 
 ### C. Proof before the first invite goes out
