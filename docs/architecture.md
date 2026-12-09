@@ -3,6 +3,8 @@
 Last updated: 2026-02-07
 Owner: Justice Heughan
 
+> 2026-12-09: for the system as deployed today (Vercel + Railway worker, two Redis, Stripe Connect, the invite gate) see [`topology.md`](topology.md). Where this document says Fly.io or Render for the worker, the worker is set up for Railway. The decisions and invariants below still hold.
+
 This document is the source of truth for Porobook’s system architecture.  
 CLAUDE.md should reference this file and must not duplicate infrastructure decisions.
 

@@ -13,7 +13,7 @@ When asking for advice, scan here first — chances are it's already been though
 - **V1 surface is web-only.** Mobile (Expo) is stubbed but deferred. The public booking flow on the web IS the V1 client experience. ✅
 - **No client account required to book.** Guest checkout is the default. Account creation is offered post-booking, never required. ✅
 - **Light mode only.** Dark mode was wired but never matched the editorial brand register (Aesop, PMG, Resy are all light-only). Toggle and dead CSS removed. Don't reintroduce dark mode. ✅
-- **No Stripe Connect for first 3–5 providers.** Manual payouts via Venmo/Zelle are fine for friends-and-family beta. Stripe Connect Standard accounts ship later when the cohort grows. ✅
+- ~~**No Stripe Connect for first 3–5 providers.**~~ Superseded 2026-07: Stripe Connect Standard with direct charges is built and merged (`apps/web/src/lib/connect.ts`, `/dashboard/payouts`). Providers are paid into their own Stripe accounts from day one; no manual payouts.
 - **Manual verification for beta.** `isVerified` is admin-set via Prisma Studio until there are >20 providers. No self-serve verification UI for beta. ✅
 - **Single domain for everything.** `porobook.com` serves marketing + provider profiles + booking flow + dashboard. No subdomain split. Matches Resy / OpenTable / Cal.com pattern. ✅
 
@@ -94,7 +94,8 @@ When asking for advice, scan here first — chances are it's already been though
 - **Current leaning:** start on generic prod subdomain. Upgrade to custom domain if branding feedback is loud enough.
 
 ### Stripe Connect onboarding (when to ship)
-- **Status:** schema has `Provider.stripeAccountId` but no UI. For first 3–5 providers, manual payouts via Venmo are fine.
+- **Resolved 2026-07:** shipped (Standard accounts, direct charges). The text below is the earlier thinking.
+- **Status (old):** schema has `Provider.stripeAccountId` but no UI. For first 3–5 providers, manual payouts via Venmo are fine.
 - **Trigger:** when there are 5+ active providers OR a single provider asks to be paid directly.
 - **Current leaning:** Standard accounts (lightest integration, providers see Stripe-branded onboarding). Defer Express until Standard becomes a friction point.
 

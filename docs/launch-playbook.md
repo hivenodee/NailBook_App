@@ -10,6 +10,8 @@ How to use this doc:
 
 ---
 
+> **2026-12-09:** the current state and the ordered close-out list are in [`STATUS.md`](STATUS.md). Since the note below: invite-only beta mode shipped and is live on porobook.com, and GitHub auto-deploy works (both 2026-10-07). The site still serves a Clerk development key. The unticked items below were not re-verified. In the body of this playbook, C1 (onboarding wizard), C3 (Stripe Connect) and C4 (worker Sentry) are built even though their boxes are unticked.
+
 ## 📍 Current status (updated 2026-09-25)
 
 - **Phase A / B / C1**: ✅ done (code on GitHub, test paths walked, onboarding wizard + Stripe Connect payouts shipped)

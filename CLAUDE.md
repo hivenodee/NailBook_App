@@ -8,6 +8,8 @@ Read these before making any changes:
 
 | File | Location | Purpose |
 |------|----------|---------|
+| Status | `docs/STATUS.md` | Where the project is and the close-out list. **Read first, update at the end of every session** |
+| Topology | `docs/topology.md` | How the system fits together today (diagrams) |
 | Product Spec | `docs/product-spec.md` | V1 scope, features, guardrails — **authoritative** |
 | Architecture | `docs/architecture.md` | System design, data model, invariants |
 | UI Guidelines | `docs/ui-guidelines.md` | Colors, spacing, components, navigation rules |
@@ -76,7 +78,7 @@ nailbook/
 23. **Nav active state**: Use `border-b-2 border-primary` underline for active nav items. Do not use filled pill backgrounds. Use 6px dot indicators instead of number badges.
 
 ### What NOT To Do
-- Do NOT add features outside the V1 scope defined in `../claude.md`
+- Do NOT add features outside the V1 scope defined in `docs/product-spec.md`
 - Do NOT replace or rewrite existing working code without explicit instruction
 - Do NOT use Supabase (intentionally deferred per architecture.md)
 - Do NOT add analytics dashboards, loyalty/rewards, gift cards, subscriptions, or other out-of-scope features

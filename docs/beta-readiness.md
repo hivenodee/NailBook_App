@@ -4,6 +4,8 @@
 **Scope**: Full monorepo — `apps/web`, `apps/worker`, `apps/mobile`, `packages/*`
 **Auditor**: Automated codebase analysis (3 parallel agents + manual review)
 
+> **Re-checked 2026-12-09.** This audit is history. Fixed in code since: B2, B3 (wired, needs a production DSN), B4, B5, B6, C1, C3, C4, C5, D4. Still open: B1 (rate limiting fails open without Redis, so production must have Upstash), C2 (duplicate tip constraint), C6 (audit not re-run), D5 (worker type check in CI). The current list is in [`STATUS.md`](STATUS.md).
+
 ---
 
 ## A. Executive Summary
