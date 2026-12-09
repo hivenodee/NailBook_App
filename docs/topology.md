@@ -174,7 +174,7 @@ stateDiagram-v2
 
 Any other move through the API is rejected with a 409 (`VALID_TRANSITIONS` in `apps/web/src/app/api/appointments/[id]/route.ts`). API moves write an `AppointmentEvent`. Appointments and payments are never deleted. `DRAFT` exists in the schema; the booking route does not create drafts, and the worker cancels any older than 30 minutes.
 
-An unpaid `PENDING_PAYMENT` booking holds its slot. The worker's cleanup job is what cancels it after an hour, so slots abandoned at checkout stay blocked while the worker is not running. That job uses a bulk update and does not write an `AppointmentEvent`.
+An unpaid `PENDING_PAYMENT` booking holds its slot. The worker's cleanup job is what cancels it after an hour, so slots abandoned at checkout stay blocked while the worker is not running. It cancels each booking in its own transaction and writes a `cancel` `AppointmentEvent` with actor `system`.
 
 ## 5. Who can reach what
 
