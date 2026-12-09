@@ -29,6 +29,25 @@ function getConnection(): IORedis | null {
   return _connection;
 }
 
+/**
+ * Queue Redis state for the health endpoint.
+ * "not_configured" means no reminder or follow-up job is being scheduled.
+ */
+export async function queueRedisStatus(): Promise<"ok" | "not_configured" | "error"> {
+  const conn = getConnection();
+  if (!conn) return "not_configured";
+  try {
+    // The connection retries forever (BullMQ requires it), so bound the ping.
+    const pong = await Promise.race([
+      conn.ping(),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
+    ]);
+    return pong === "PONG" ? "ok" : "error";
+  } catch {
+    return "error";
+  }
+}
+
 function getReminderQueue(): Queue | null {
   const conn = getConnection();
   if (!conn) return null;
