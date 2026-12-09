@@ -19,7 +19,6 @@ import {
   Mail,
   ArrowLeftRight,
   Bell,
-  BellRing,
   User,
   MoreHorizontal,
   X,
@@ -78,7 +77,7 @@ const NAV_SECTIONS: NavSection[] = [
       { href: "/dashboard/messages", label: "Messages", icon: Mail },
       { href: "/dashboard/exports", label: "Import / Export", icon: ArrowLeftRight },
       { href: "/dashboard/reminders", label: "Reminders", icon: Bell },
-      { href: "/dashboard/notifications", label: "Notifications", icon: BellRing },
+      // /dashboard/notifications is hidden for beta (launch-playbook C5). The page still exists.
       { href: "/dashboard/profile", label: "Profile", icon: User },
     ],
   },
