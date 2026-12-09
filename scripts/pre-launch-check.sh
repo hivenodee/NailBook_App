@@ -1,5 +1,5 @@
 #!/bin/bash
-# NailBook Pre-Launch Checklist
+# Porobook Pre-Launch Checklist
 # Run this before deploying to production to verify everything is configured.
 #
 # Usage:
@@ -17,7 +17,7 @@ warnings=0
 
 echo ""
 echo "========================================="
-echo "  NailBook Pre-Launch Check"
+echo "  Porobook Pre-Launch Check"
 echo "========================================="
 echo ""
 
@@ -52,10 +52,10 @@ else
 fi
 
 # Stripe
-if [ -n "$STRIPE_SECRET_KEY" ] && [ -n "$NEXT_PUBLIC_STRIPE_PUBLIC_KEY" ]; then
+if [ -n "$STRIPE_SECRET_KEY" ] && [ -n "$NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY" ]; then
   echo "$PASS Stripe keys configured"
 else
-  echo "$FAIL Stripe keys not set (STRIPE_SECRET_KEY, NEXT_PUBLIC_STRIPE_PUBLIC_KEY)"
+  echo "$FAIL Stripe keys not set (STRIPE_SECRET_KEY, NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)"
   errors=$((errors + 1))
 fi
 

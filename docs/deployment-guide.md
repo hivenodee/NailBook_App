@@ -41,7 +41,7 @@ For the full pre-deploy checklist, see [deployment-checklist.md](./deployment-ch
 
 1. Get API keys from https://dashboard.stripe.com/apikeys
    - Secret Key -> `STRIPE_SECRET_KEY`
-   - Publishable Key -> `NEXT_PUBLIC_STRIPE_PUBLIC_KEY`
+   - Publishable Key -> `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 2. Create a webhook endpoint in the Stripe dashboard:
    - URL: `https://yourdomain.com/api/webhooks/stripe`
    - Events to subscribe to:
