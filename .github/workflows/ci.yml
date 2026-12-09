@@ -37,6 +37,9 @@ jobs:
       - name: Type Check (shared)
         run: pnpm --filter @nailbook/shared exec tsc --noEmit
 
+      - name: Type Check (worker)
+        run: pnpm --filter worker exec tsc --noEmit
+
       - name: Unit Tests
         run: pnpm --filter web test
 
