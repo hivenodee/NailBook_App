@@ -3,6 +3,12 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1 -NoWorker
+#   powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1 -Fast
+#
+# Default is dev mode: code edits show up in the browser on save, but every page
+# and API route compiles on first visit and responses carry dev overhead.
+# -Fast builds the app the way production runs it (about 90 s) and serves that:
+# pages answer in milliseconds, but edits need the web window closed and -Fast run again.
 #
 # Web: http://localhost:3000    Health: http://localhost:3000/api/health
 #
@@ -11,6 +17,7 @@
 
 param(
   [switch]$NoWorker,
+  [switch]$Fast,
   [string]$Distro = "Ubuntu-24.04"
 )
 
@@ -45,8 +52,16 @@ if (Test-Port 6379) {
 if (Test-Port 3000) {
   Write-Host "Something is already on localhost:3000, not starting the web app"
 } else {
-  Start-DevWindow "Porobook web" "pnpm --filter web dev"
-  Write-Host "Web app starting: http://localhost:3000"
+  if ($Fast) {
+    Start-DevWindow "Porobook web (fast)" "pnpm --filter web build; if (`$LASTEXITCODE -eq 0) { pnpm --filter web start }"
+    Write-Host "Building, then serving on http://localhost:3000 (about 90 s)"
+  } else {
+    # A production build leaves a .next folder the dev server cannot reuse.
+    $next = Join-Path $repo "apps\web\.next"
+    if (Test-Path (Join-Path $next "BUILD_ID")) { Remove-Item $next -Recurse -Force }
+    Start-DevWindow "Porobook web" "pnpm --filter web dev"
+    Write-Host "Web app starting: http://localhost:3000"
+  }
 }
 
 # 3. Worker (reminders, follow-ups, cleanup of unpaid bookings)
