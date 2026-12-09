@@ -246,7 +246,8 @@ function IconVariant(props: IconVariantProps): React.JSX.Element {
     >
       <motion.div variants={m.visual} aria-hidden="true">
         {customArt ? (
-          customArt
+          // Fragment: framer-motion resolves React 18 types in the full monorepo install
+          <>{customArt}</>
         ) : Icon ? (
           <div
             className={cn(

@@ -33,7 +33,8 @@ export function PageTransition({
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
-        {children}
+        {/* Fragment: framer-motion resolves React 18 types in the full monorepo install */}
+        <>{children}</>
       </motion.div>
     </AnimatePresence>
   );
