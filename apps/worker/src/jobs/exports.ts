@@ -1,5 +1,5 @@
 import { Worker, connection } from "../queue";
-import { prisma } from "@nailbook/db";
+import { prisma } from "../db";
 
 export function startExportWorker() {
   const worker = new Worker(

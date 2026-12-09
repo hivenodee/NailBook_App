@@ -1,5 +1,6 @@
 import { Worker, connection } from "../queue";
-import { prisma, type MessageTemplateType, type NotificationChannel } from "@nailbook/db";
+import { type MessageTemplateType, type NotificationChannel } from "@nailbook/db";
+import { prisma } from "../db";
 import { REMINDER_HOURS } from "@nailbook/shared";
 import { Resend } from "resend";
 import twilio from "twilio";

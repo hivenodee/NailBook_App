@@ -1,5 +1,5 @@
 import { Worker, connection } from "../queue";
-import { prisma } from "@nailbook/db";
+import { prisma } from "../db";
 import { Resend } from "resend";
 
 // ─── Lazy-init Resend client ─────────────────────────────

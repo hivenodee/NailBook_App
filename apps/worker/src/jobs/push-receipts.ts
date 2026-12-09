@@ -1,5 +1,5 @@
 import { Worker, connection } from "../queue";
-import { prisma } from "@nailbook/db";
+import { prisma } from "../db";
 import Expo, { type ExpoPushReceipt } from "expo-server-sdk";
 
 // ─── Lazy-init Expo client ───────────────────────────────
