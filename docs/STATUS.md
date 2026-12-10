@@ -22,11 +22,26 @@ Started 2026-12-09 on the Windows PC at the owner's request: a visual refresh to
 - **To ship:** look at the Vercel preview for the branch, then merge to `main`.
 - `CLAUDE.md` UI rules 21, 23, 24 and the note at the top of `docs/ui-guidelines.md` describe the new look; the rest of `ui-guidelines.md` sections 1 and 4 is stale.
 
+Second round on the same branch, 2026-12-10: a real provider's page and the layout that came out of it.
+
+- **Lala Land (`/lala-land`).** The owner's partner runs a hair business on Acuity. Her page was rebuilt on Porobook from her public booking page: bio, 17 services in 6 categories, 68 add-ons, 4 intake questions per service, $30 flat deposit, policies, prep notes, terms, 8 work photos. **It exists only in the local database on the PC.** Production needs the migration below, then `pnpm seed:lala`.
+- **Schema (migration `20261210182941_provider_page_content`, additive, NOT applied to production):** `Provider.pageTheme`, `contactPhone`, `announcement`, `policies`, `prepNotes`, `terms`, and `Service.category`. The Vercel build does not run migrations, so **this branch must not be merged until `pnpm db:migrate:deploy` has run against production**, or every provider page will error.
+- **Provider page layout**, modelled on hers and used by every provider: cover, "Meet your stylist", booking policy cards with icons, services grouped by category behind block buttons, portfolio, "Before your appointment" cards, terms, contact panel. Sections with no content hide; policies fall back to the cancellation window, grace period and payment methods.
+- **Page themes.** `classic` (black, white, orange) and `blush` (hers). See `CLAUDE.md` rule 25. The theme covers every public page under the provider's slug, including booking.
+- **Buttons** app-wide are now rounded rectangles with wide uppercase labels.
+- **Booking:** when a provider has terms, the client must tick an agreement on the review step (checked in the browser only, not by the API).
+- **Dashboard:** Profile has a "Your page" card (theme, banner line, phone, policy and prep cards, terms). Services have a Category field.
+- **Claiming:** her page is owned by a placeholder user. After she signs up, `pnpm provider:claim lala-land <her email>` makes her the owner. Redo it after the Clerk production switch (A1), because Clerk ids change.
+- **Kept out of git on purpose:** `apps/web/public/providers/` (her photos) and `scripts/seed-lala-land.mjs` (her content). The GitHub repo is public. They are on the PC only until the owner decides where they live; production photos should go to R2.
+- **Gaps against her Acuity setup:** no ID photo upload at booking; one deposit per service (her $50 combination and $100 to $250 custom-order deposits are only in the terms text); the review step says "cancel ahead for a full refund" while her deposits are non-refundable; her $40 no-show and $20 late fees are text only; opening hours are a placeholder (Mon to Sat 10:00 to 19:00); her page banner about 2026 opening dates was left off as out of date.
+- **Checked:** type check (web, worker, shared) and 94 web tests pass. In a desktop browser against the local database: her page top to bottom, category filter, booking steps 1 to 4 up to the pay button, the classic theme on `/injusstice-nails`, the landing page, and the dashboard "Your page" card. **Not checked:** phone widths, saving from the new dashboard card, the claim script against a real sign-up, a production build.
+
 ## Local development on the Windows PC
 
-- `powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1` starts Redis (in WSL Ubuntu), the web app with hot reload, and the worker. Add `-Fast` to serve a production build (much quicker pages, no hot reload).
+- `powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1` starts Redis and Postgres (in WSL Ubuntu), the web app with hot reload, and the worker. Add `-Fast` to serve a production build (much quicker pages, no hot reload).
+- **Database: local by default since 2026-12-10.** WSL runs Postgres 17 on port 5433 (database `porobook_dev`, user and password `porobook`), filled with a copy of production taken that day. The script points the app at it, so local work no longer touches porobook.com. `-ProdDb` uses the Neon database from the env file instead. Port 5432 on the PC belongs to an unrelated Windows Postgres 16. New migrations are made with `prisma migrate dev` against the local database.
 - The old Upstash dev database in the env files no longer resolves and made every API call wait about 8 seconds. `REDIS_URL` and `REDIS_TOKEN` are commented out in `apps/web/.env.local` on the PC. **The Mac's copy still has them**: comment them out there too.
-- Local runs use the production database. Card bookings do not confirm locally because the Stripe CLI is not installed to forward webhooks.
+- Card bookings do not confirm locally because the Stripe CLI is not installed to forward webhooks.
 
 ## What was checked on 2026-12-09
 

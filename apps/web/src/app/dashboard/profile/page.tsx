@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
+import { PageContentEditor } from "@/components/dashboard/PageContentEditor";
 
 type ProviderData = {
   id: string;
@@ -494,14 +495,14 @@ export default function ProfilePage(): React.JSX.Element {
                 id="bio"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                maxLength={500}
+                maxLength={1500}
                 rows={4}
                 placeholder="A few sentences about your work and how you take care of clients."
                 className="px-4 py-3 text-base font-sans text-ink-900 bg-cream-50 border border-ink-300 rounded-md placeholder:text-ink-300 transition-colors duration-200 hover:border-ink-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-rust-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50 resize-none"
               />
               <div className="flex justify-between text-xs font-sans text-ink-500">
                 <span>Two or three sentences works well.</span>
-                <span>{bio.length}/500</span>
+                <span>{bio.length}/1500</span>
               </div>
             </div>
 
@@ -737,6 +738,9 @@ export default function ProfilePage(): React.JSX.Element {
             </div>
           </Card>
         </section>
+
+        {/* ─────────────────────── Page content ─────────────────────── */}
+        <PageContentEditor />
 
         {/* ─────────────────────────── SECTION 2 ─────────────────────────── */}
         <section className="space-y-8">

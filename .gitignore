@@ -48,3 +48,8 @@ apps/mobile/android/
 docs/design/
 packages/db/check-appts.mjs
 .vercel
+
+# Provider content built from a real person's page (photos, seed data). The repo
+# is public; keep these local until the owner says they can be published here.
+apps/web/public/providers/
+scripts/seed-lala-land.mjs

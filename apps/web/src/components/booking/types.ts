@@ -55,6 +55,8 @@ export type ServiceData = {
     booksOpen: boolean;
     booksOpenAt: string | null;
     bookingWindowDays: number;
+    /** Provider's own terms. When set, the client must agree before confirming. */
+    terms?: string | null;
   };
 };
 

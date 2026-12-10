@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
   if (!user?.provider) return error("Not a provider", 403);
 
   // Sanitize free-text inputs to prevent XSS
-  const sanitizedData = sanitizeObject(result.data, ["name", "description"]);
+  const sanitizedData = sanitizeObject(result.data, ["name", "description", "category"]);
 
   const service = await prisma.service.create({
     data: {

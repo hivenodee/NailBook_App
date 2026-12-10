@@ -68,6 +68,15 @@ model Provider {
   tiktokUrl     String?
   isVerified    Boolean @default(false)
 
+  // Public page content. All optional; the page hides a section that is empty.
+  // pageTheme is a key from apps/web/src/lib/page-themes.ts.
+  pageTheme      String  @default("classic")
+  contactPhone   String?
+  announcement   String? // one-line banner under the cover, e.g. "Books open Jan 18"
+  policies       Json?   // [{ title, body }] shown as "Booking policies"
+  prepNotes      Json?   // [{ title, body }] shown as "Before your appointment"
+  terms          String? // long-form terms the client agrees to when booking
+
   // Payment preferences
   acceptsCard    Boolean @default(true)
   acceptsApplePay Boolean @default(false)
@@ -170,6 +179,7 @@ model Service {
   provider    Provider @relation(fields: [providerId], references: [id])
   name        String
   description String?
+  category    String? // free-text group shown on the public page, e.g. "Sew ins"
   priceInCents Int
   durationMinutes Int
   isActive    Boolean @default(true)

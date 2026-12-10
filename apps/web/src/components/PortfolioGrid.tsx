@@ -35,43 +35,39 @@ export function PortfolioGrid({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className="grid grid-cols-3 gap-2 auto-rows-[110px] sm:auto-rows-[140px] md:auto-rows-[160px]"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3"
       initial={reduce ? false : "hidden"}
       animate={reduce ? undefined : "visible"}
       variants={containerVariants}
     >
-      {assets.map((asset, i) => {
-        // First tile reads as the "hero" of the grid when there's
-        // enough material around it to balance the layout.
-        const isFeature = i === 0 && assets.length >= 4;
-        return (
-          <motion.div
-            key={asset.id}
-            variants={tileVariants}
-            className={cn(
-              "relative overflow-hidden rounded-md bg-cream-100 group",
-              isFeature && "row-span-2",
-            )}
-          >
-            {asset.type === "PHOTO" ? (
-              <Image
-                src={asset.thumbnailUrl ?? asset.url}
-                alt="Portfolio work"
-                fill
-                sizes={isFeature ? "33vw" : "(min-width: 768px) 220px, 33vw"}
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            ) : (
-              <video
-                src={asset.url}
-                muted
-                playsInline
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            )}
-          </motion.div>
-        );
-      })}
+      {assets.map((asset) => (
+        // Uniform tall tiles: hair and nail work is shot portrait, and equal
+        // tiles keep faces from being cropped by a feature layout.
+        <motion.div
+          key={asset.id}
+          variants={tileVariants}
+          className={cn(
+            "group relative aspect-[5/7] overflow-hidden rounded-[20px] bg-cream-100",
+          )}
+        >
+          {asset.type === "PHOTO" ? (
+            <Image
+              src={asset.thumbnailUrl ?? asset.url}
+              alt="Portfolio work"
+              fill
+              sizes="(min-width: 768px) 240px, 50vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          ) : (
+            <video
+              src={asset.url}
+              muted
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+        </motion.div>
+      ))}
     </motion.div>
   );
 }

@@ -44,6 +44,7 @@ export default function BookPage(): React.JSX.Element {
   const [service, setService] = React.useState<ServiceData | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [submitting, setSubmitting] = React.useState(false);
+  const [agreedToTerms, setAgreedToTerms] = React.useState(false);
 
   const dateParam = searchParams.get("date");
   const [selectedDate, setSelectedDate] = React.useState<Date>(() => {
@@ -456,7 +457,10 @@ export default function BookPage(): React.JSX.Element {
     continueDisabled = !canContinueFromIntake;
     continueLabel = "Review";
   } else if (step === "review") {
-    continueDisabled = submitting || !selectedPaymentMethod;
+    continueDisabled =
+      submitting ||
+      !selectedPaymentMethod ||
+      (!!service.provider.terms && !agreedToTerms);
     continueLabel = confirmButtonText;
     continueAction = handleConfirm;
   }
@@ -589,6 +593,32 @@ export default function BookPage(): React.JSX.Element {
                 selectedPaymentMethod={selectedPaymentMethod}
                 setSelectedPaymentMethod={setSelectedPaymentMethod}
               />
+              {service.provider.terms && (
+                <div className="mt-6 space-y-3">
+                  <details className="group rounded-[20px] border border-ink-200 bg-white/60">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-sans text-sm font-semibold text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust-500">
+                      Terms and conditions
+                      <span aria-hidden="true" className="text-xl leading-none transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="max-h-72 overflow-y-auto whitespace-pre-line border-t border-ink-200 p-4 font-sans text-sm leading-relaxed text-ink-700">
+                      {service.provider.terms}
+                    </p>
+                  </details>
+                  <label className="flex min-h-[44px] cursor-pointer items-start gap-3 font-sans text-sm text-ink-900">
+                    <input
+                      type="checkbox"
+                      checked={agreedToTerms}
+                      onChange={(e) => setAgreedToTerms(e.target.checked)}
+                      className="mt-0.5 h-5 w-5 shrink-0 rounded-sm border-ink-300 accent-ink-900"
+                    />
+                    <span>
+                      I have read and agree to {service.provider.businessName}&rsquo;s terms above.
+                    </span>
+                  </label>
+                </div>
+              )}
             </StepShell>
           )}
         </AnimatePresence>

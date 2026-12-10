@@ -364,6 +364,7 @@ function ServiceDrawer({
 
   const [name, setName] = React.useState("");
   const [description, setDescription] = React.useState("");
+  const [category, setCategory] = React.useState("");
   const [price, setPrice] = React.useState("");
   const [duration, setDuration] = React.useState("60");
   const [depositType, setDepositType] = React.useState<"NONE" | "FLAT" | "PERCENT">(
@@ -402,6 +403,7 @@ function ServiceDrawer({
         body: JSON.stringify({
           name: name.trim(),
           description: description.trim() || undefined,
+          category: category.trim() || undefined,
           priceInCents: Math.round(parseFloat(price) * 100),
           durationMinutes: parseInt(duration) || 60,
           depositType,
@@ -488,9 +490,17 @@ function ServiceDrawer({
             label="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            maxLength={500}
+            maxLength={1000}
             placeholder="What clients should know"
-            helper="Optional. Up to 500 characters."
+            helper="Optional. Up to 1,000 characters."
+          />
+          <Input
+            label="Category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            maxLength={40}
+            placeholder="e.g. Sew ins"
+            helper="Optional. Services with the same category are grouped on your page."
           />
 
           <div className="grid grid-cols-2 gap-4">

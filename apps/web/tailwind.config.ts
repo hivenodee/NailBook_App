@@ -1,5 +1,31 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import { tokens } from "./src/lib/design-tokens";
+
+// The cream / ink / rust scales are CSS variables so a provider's public pages
+// can be re-skinned (see src/lib/page-themes.ts). The defaults below come from
+// design-tokens.ts and are written to :root by the plugin at the bottom.
+function channels(hex: string): string {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+}
+const THEMED_SCALES = ["cream", "ink", "rust"] as const;
+function themedScale(name: (typeof THEMED_SCALES)[number]): Record<string, string> {
+  return Object.fromEntries(
+    Object.keys(tokens.colors[name]).map((step) => [
+      step,
+      `rgb(var(--c-${name}-${step}) / <alpha-value>)`,
+    ]),
+  );
+}
+const rootVars: Record<string, string> = {
+  "--c-heading": channels(tokens.colors.ink[900]),
+};
+for (const name of THEMED_SCALES) {
+  for (const [step, hex] of Object.entries(tokens.colors[name])) {
+    rootVars[`--c-${name}-${step}`] = channels(hex);
+  }
+}
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -33,14 +59,16 @@ const config: Config = {
           muted: "var(--text-secondary)",
           subtle: "var(--text-tertiary)",
           inverse: "var(--text-inverse)",
-          ...tokens.colors.ink, // 300, 500, 700, 900
+          ...themedScale("ink"), // 100 to 900
         },
         // ── Design-tokens palette (numbered scales) ──
         cream: {
           DEFAULT: "var(--text-primary)", // legacy alias used in 41 files
-          ...tokens.colors.cream,         // 50, 100, 200
+          ...themedScale("cream"),        // 50, 100, 200
         },
-        rust: tokens.colors.rust,         // 400, 500, 600
+        rust: themedScale("rust"),        // 50, 400, 500, 600
+        // Big section titles on provider pages; a theme can tint it.
+        heading: "rgb(var(--c-heading) / <alpha-value>)",
         // Status — values from design-tokens
         success: tokens.colors.success,
         warning: tokens.colors.warning,
@@ -107,11 +135,15 @@ const config: Config = {
           "Plus Jakarta Sans",
           "sans-serif",
         ],
+        // Wide heavy grotesk: button labels and provider-page section titles.
+        wide: ["var(--font-wide)", "Archivo", "Arial Black", "sans-serif"],
+        // Script: the stylist's first name on themes that ask for it.
+        script: ["var(--font-script)", "Sacramento", "cursive"],
       },
       borderRadius: {
         // Semantic
         card: "20px",
-        button: "999px",
+        button: "16px",
         input: "14px",
         badge: "20px",
         // Token scale
@@ -148,7 +180,11 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addBase }) => {
+      addBase({ ":root": rootVars });
+    }),
+  ],
 };
 
 export default config;

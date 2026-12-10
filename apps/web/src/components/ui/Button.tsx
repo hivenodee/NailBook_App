@@ -21,10 +21,12 @@ const VARIANTS: Record<ButtonVariant, string> = {
   ),
 };
 
+// Labels are uppercase in the wide face, which reads a size larger than
+// sentence case, so each step is one size down from the old pill buttons.
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-9 px-5 text-sm",
-  md: "h-11 px-6 text-base",
-  lg: "h-14 px-8 text-lg",
+  sm: "h-9 px-4 text-[11px]",
+  md: "h-12 px-6 text-xs",
+  lg: "h-14 px-8 text-sm",
 };
 
 export type ButtonProps = {
@@ -45,8 +47,8 @@ export function Button({
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center font-sans font-semibold",
-        "rounded-pill transition-all duration-200",
+        "inline-flex items-center justify-center gap-2 font-wide uppercase tracking-[0.03em]",
+        "rounded-button transition-all duration-200",
         "hover:-translate-y-px",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50",
         "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0",

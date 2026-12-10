@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Sans, Archivo, Sacramento } from "next/font/google";
 import "@/styles/globals.css";
 import { Logo } from "@/components/ui/Logo";
 import { validateEnv } from "@/lib/env";
@@ -18,6 +18,23 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+// Wide heavy grotesk for button labels and provider-page section titles.
+// Variable font: the width axis is what makes it read as "extended".
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-wide",
+  axes: ["wdth"],
+  display: "swap",
+});
+
+// Script face for the stylist's first name on themes that use it.
+const sacramento = Sacramento({
+  subsets: ["latin"],
+  variable: "--font-script",
+  weight: "400",
   display: "swap",
 });
 
@@ -79,7 +96,7 @@ export default function RootLayout({
 }): React.JSX.Element {
   return (
     <ClerkProvider>
-      <html lang="en" className={`${jakarta.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <html lang="en" className={`${jakarta.variable} ${dmSans.variable} ${archivo.variable} ${sacramento.variable}`} suppressHydrationWarning>
         <body>
           {children}
           <footer className="border-t border-ink-200 bg-cream-50 py-6 text-center">

@@ -13,7 +13,9 @@
     "db:studio": "pnpm --filter @nailbook/db exec prisma studio",
     "db:migrate:deploy": "pnpm --filter @nailbook/db exec prisma migrate deploy",
     "prelaunch": "bash scripts/pre-launch-check.sh",
-    "beta:invite": "node --env-file=apps/web/.env.local scripts/beta-invite.mjs"
+    "beta:invite": "node --env-file=apps/web/.env.local scripts/beta-invite.mjs",
+    "seed:lala": "node --env-file=apps/web/.env.local scripts/seed-lala-land.mjs",
+    "provider:claim": "node --env-file=apps/web/.env.local scripts/claim-provider.mjs"
   },
   "devDependencies": {
     "tsx": "^4.19.0",

@@ -41,6 +41,7 @@ type ServiceData = {
   id: string;
   name: string;
   description: string | null;
+  category?: string | null;
   priceInCents: number;
   durationMinutes: number;
   depositType: string;
@@ -70,6 +71,7 @@ export default function EditServicePage(): React.JSX.Element {
   // Service form state
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
   const [duration, setDuration] = useState("");
   const [depositType, setDepositType] = useState("NONE");
@@ -119,6 +121,7 @@ export default function EditServicePage(): React.JSX.Element {
         setService(s);
         setName(s.name);
         setDescription(s.description || "");
+        setCategory(s.category || "");
         setPrice((s.priceInCents / 100).toFixed(2));
         setDuration(String(s.durationMinutes));
         setDepositType(s.depositType);
@@ -161,6 +164,7 @@ export default function EditServicePage(): React.JSX.Element {
         body: JSON.stringify({
           name: name.trim(),
           description: description.trim() || null,
+          category: category.trim() || null,
           priceInCents: Math.round(parseFloat(price) * 100),
           durationMinutes: parseInt(duration) || 60,
           depositType,
@@ -516,8 +520,15 @@ export default function EditServicePage(): React.JSX.Element {
           label="Description"
           value={description}
           onChange={setDescription}
-          maxLength={500}
+          maxLength={1000}
           placeholder="Optional"
+        />
+        <FieldText
+          label="Category"
+          value={category}
+          onChange={setCategory}
+          maxLength={40}
+          placeholder="Optional, e.g. Sew ins. Groups services on your page."
         />
         <div className="grid grid-cols-2 gap-3">
           <FieldText

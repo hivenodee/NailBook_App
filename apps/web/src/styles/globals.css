@@ -59,6 +59,13 @@ html {
     letter-spacing: -0.02em;
   }
 
+  /* Wide face: always heavy and extended. Weight utilities still win. */
+  .font-wide {
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: 0;
+  }
+
   ::selection {
     background: rgba(255, 107, 26, 0.25);
     color: var(--text-primary);

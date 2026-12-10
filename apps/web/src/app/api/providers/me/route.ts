@@ -1,9 +1,37 @@
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
+import { Prisma } from "@nailbook/db";
 import { prisma } from "@/lib/db";
 import { success, error } from "@/lib/api-utils";
 import { invalidateAllAvailability } from "@/lib/cache";
 import { sanitizeText } from "@/lib/sanitize";
+import { PAGE_THEMES } from "@/lib/page-themes";
+import {
+  parsePageNotes,
+  MAX_NOTE_BODY,
+  MAX_NOTE_TITLE,
+  type PageNote,
+} from "@/lib/page-content";
+
+const MAX_ANNOUNCEMENT = 140;
+const MAX_PHONE = 30;
+const MAX_TERMS = 8000;
+
+/** Cleans a [{ title, body }] list from the client; null when it ends up empty. */
+function cleanNotes(value: unknown): PageNote[] | null {
+  const notes = parsePageNotes(value).map((n) => ({
+    title: sanitizeText(n.title).slice(0, MAX_NOTE_TITLE),
+    body: sanitizeText(n.body).slice(0, MAX_NOTE_BODY),
+  }));
+  const kept = notes.filter((n) => n.title && n.body);
+  return kept.length > 0 ? kept : null;
+}
+
+/** Cleans optional free text; null when empty. */
+function cleanText(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null;
+  return sanitizeText(value).slice(0, max) || null;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +91,20 @@ export async function PATCH(request: NextRequest) {
   if (typeof data.businessName === "string") data.businessName = sanitizeText(data.businessName);
   if (typeof data.bio === "string") data.bio = sanitizeText(data.bio);
   if (typeof data.locationAddress === "string") data.locationAddress = sanitizeText(data.locationAddress);
+
+  // Public page content (theme, banner line, policy and prep cards, terms).
+  if ("pageTheme" in body) {
+    if (typeof body.pageTheme !== "string" || !(body.pageTheme in PAGE_THEMES)) {
+      return error("Unknown page theme");
+    }
+    data.pageTheme = body.pageTheme;
+  }
+  if ("contactPhone" in body) data.contactPhone = cleanText(body.contactPhone, MAX_PHONE);
+  if ("announcement" in body) data.announcement = cleanText(body.announcement, MAX_ANNOUNCEMENT);
+  if ("terms" in body) data.terms = cleanText(body.terms, MAX_TERMS);
+  // Prisma needs its own null marker to clear a Json column.
+  if ("policies" in body) data.policies = cleanNotes(body.policies) ?? Prisma.DbNull;
+  if ("prepNotes" in body) data.prepNotes = cleanNotes(body.prepNotes) ?? Prisma.DbNull;
 
   if (Object.keys(data).length === 0) {
     return error("No valid fields provided");

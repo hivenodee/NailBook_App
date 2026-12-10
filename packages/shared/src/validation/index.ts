@@ -9,7 +9,7 @@ export const createProviderSchema = z.object({
     .min(3)
     .max(40)
     .regex(/^[a-z0-9-]+$/, "Only lowercase letters, numbers, and hyphens"),
-  bio: z.string().max(500).optional(),
+  bio: z.string().max(1500).optional(),
   locationAddress: z.string().max(200).optional(),
   locationLat: z.number().min(-90).max(90).optional(),
   locationLng: z.number().min(-180).max(180).optional(),
@@ -24,7 +24,9 @@ export const updateProviderSchema = createProviderSchema.partial();
 
 export const createServiceSchema = z.object({
   name: z.string().min(1).max(100),
-  description: z.string().max(500).optional(),
+  description: z.string().max(1000).optional(),
+  // Free-text group shown on the public page, e.g. "Sew ins".
+  category: z.string().max(40).optional(),
   priceInCents: z.number().int().min(0),
   durationMinutes: z.number().int().min(15).max(480),
   depositType: z.enum(["NONE", "FLAT", "PERCENT"]).default("NONE"),

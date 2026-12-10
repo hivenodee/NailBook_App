@@ -46,6 +46,7 @@ export async function GET(
           booksOpen: true,
           booksOpenAt: true,
           bookingWindowDays: true,
+          terms: true,
         },
       },
     },
@@ -77,7 +78,7 @@ export async function PATCH(
 
   const body = await request.json();
   const allowedFields = [
-    "name", "description", "priceInCents", "durationMinutes",
+    "name", "description", "category", "priceInCents", "durationMinutes",
     "depositType", "depositValue", "isActive", "sortOrder",
   ] as const;
 
@@ -89,6 +90,10 @@ export async function PATCH(
   // Sanitize free-text inputs to prevent XSS
   if (typeof data.name === "string") data.name = sanitizeText(data.name);
   if (typeof data.description === "string") data.description = sanitizeText(data.description);
+  if ("category" in data) {
+    const category = typeof data.category === "string" ? sanitizeText(data.category).slice(0, 40) : "";
+    data.category = category || null;
+  }
 
   const updated = await prisma.service.update({
     where: { id },
