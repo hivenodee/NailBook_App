@@ -73,16 +73,17 @@ nailbook/
 18. **Loading states**: Use `skeleton-shimmer` CSS class (gradient sweep animation) from `globals.css`. Never use `animate-pulse`. Never plain "Loading..." text.
 19. **Empty states**: Dashed border for "no data yet", solid card for "no results for filter".
 20. **8pt spacing grid**: Use `grid-1` (8px) through `grid-6` (48px) spacing tokens.
-21. **Typography**: Use `font-display` (Playfair Display) for page headings, prices, KPI amounts, provider names, and the Porobook wordmark. Use `font-sans` (Inter) for body text, buttons, and UI labels.
+21. **Typography**: Use `font-display` (Plus Jakarta Sans) for page headings, prices, KPI amounts, provider names, and the Porobook wordmark. Use `font-sans` (DM Sans) for body text, buttons, and UI labels.
 22. **Card elevation**: Use border-based cards (`border border-border/50`) with `hover:shadow-soft hover:-translate-y-0.5` for interactive cards. Do not use heavy box shadows.
-23. **Nav active state**: Use `border-b-2 border-primary` underline for active nav items. Do not use filled pill backgrounds. Use 6px dot indicators instead of number badges.
+23. **Nav active state**: The dashboard sidebar is a black panel; the active item is an orange pill (`bg-rust-400 text-ink-900`). Use 6px dot indicators instead of number badges.
+24. **Palette**: Black, white and orange (2026-12 refresh). Values live in `apps/web/src/lib/design-tokens.ts`: `cream-*` is white and light grey, `ink-*` is grey to near-black, `rust-*` is orange. `rust-400` is the bright orange for decoration and for black text on orange; `rust-500` is the one that carries white text or sits on white. Buttons are pills.
 
 ### What NOT To Do
 - Do NOT add features outside the V1 scope defined in `docs/product-spec.md`
 - Do NOT replace or rewrite existing working code without explicit instruction
 - Do NOT use Supabase (intentionally deferred per architecture.md)
 - Do NOT add analytics dashboards, loyalty/rewards, gift cards, subscriptions, or other out-of-scope features
-- Do NOT use pure black backgrounds or neon colors
+- Do NOT use neon colors. Black surfaces use `ink-900` (#0A0A0A), not #000
 - Do NOT store dollar floats — cents only
 - Do NOT create module-level service client instances
 

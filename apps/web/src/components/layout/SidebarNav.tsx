@@ -157,18 +157,18 @@ export default function SidebarNav({
   return (
     <>
       {/* ─── Desktop Sidebar ─── */}
-      <aside className="hidden lg:flex flex-col fixed top-0 left-0 w-[220px] h-full z-20 overflow-y-auto bg-cream-50 border-r border-ink-200">
+      <aside className="hidden lg:flex flex-col fixed top-3 left-3 bottom-3 w-[220px] z-20 overflow-y-auto scrollbar-hide rounded-[28px] bg-ink-900">
         {/* Logo */}
-        <div className="px-5 py-6 mb-1 border-b border-ink-200">
+        <div className="px-6 py-6 mb-1 border-b border-cream-50/10">
           <Link href="/dashboard">
-            <Logo size="md" />
+            <Logo size="md" variant="dark" />
           </Link>
         </div>
 
-        <nav className="flex-1 py-1 space-y-1">
+        <nav className="flex-1 pt-1 pb-4 space-y-1">
           {NAV_SECTIONS.map((section) => (
             <div key={section.label}>
-              <p className="px-5 pt-5 pb-1.5 font-sans text-[10px] uppercase tracking-wide text-ink-500">
+              <p className="px-7 pt-5 pb-1.5 font-sans text-[10px] font-semibold uppercase tracking-wider text-ink-500">
                 {section.label}
               </p>
               <div className="space-y-px">
@@ -184,18 +184,18 @@ export default function SidebarNav({
                       href={item.href}
                       className={
                         active
-                          ? "flex items-center gap-3 mx-2 px-5 py-2 text-sm font-sans font-medium text-ink-900 bg-cream-100 border-l-2 border-rust-500 rounded-r-md transition-colors duration-150"
-                          : "flex items-center gap-3 mx-2 px-5 py-2 text-sm font-sans text-ink-500 rounded-md transition-colors duration-150 hover:bg-cream-100 hover:text-ink-900"
+                          ? "flex items-center gap-3 mx-3 px-4 py-2 text-sm font-sans font-semibold text-ink-900 bg-rust-400 rounded-pill transition-colors duration-150"
+                          : "flex items-center gap-3 mx-3 px-4 py-2 text-sm font-sans text-ink-300 rounded-pill transition-colors duration-150 hover:bg-cream-50/10 hover:text-cream-50"
                       }
                     >
                       <Icon
                         size={16}
-                        strokeWidth={1.5}
-                        className={active ? "text-rust-500" : "text-ink-500"}
+                        strokeWidth={active ? 2 : 1.5}
+                        className={active ? "text-ink-900" : "text-ink-300"}
                       />
                       <span className="flex-1">{item.label}</span>
                       {showBadge && (
-                        <span className="w-[5px] h-[5px] rounded-full bg-rust-500 mr-2" />
+                        <span className="w-[6px] h-[6px] rounded-full bg-rust-400" />
                       )}
                     </Link>
                   );
@@ -261,7 +261,7 @@ export default function SidebarNav({
           />
 
           {/* Sheet */}
-          <div className="absolute bottom-0 left-0 right-0 rounded-t-[16px] safe-bottom animate-slide-up bg-cream-50 border-t border-ink-200 shadow-soft">
+          <div className="absolute bottom-0 left-0 right-0 rounded-t-[28px] safe-bottom animate-slide-up bg-cream-50 border-t border-ink-200 shadow-soft">
             <div className="flex items-center justify-between px-6 py-4 border-b border-ink-100">
               <p className="font-display text-lg text-ink-900">More</p>
               <button

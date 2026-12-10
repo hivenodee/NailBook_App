@@ -17,13 +17,13 @@ export type MapProvider = {
 
 function createIcon(selected: boolean) {
   const size = selected ? 20 : 14;
-  // rust-600 selected, rust-400 default — matches design tokens
-  const color = selected ? "#A85F1F" : "#D4843D";
+  // ink-900 selected, rust-400 default — matches design tokens
+  const color = selected ? "#0A0A0A" : "#FF6B1A";
   return L.divIcon({
     className: "",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid #FBF8F3;box-shadow:0 1px 4px rgba(26,22,20,0.2);"></div>`,
+    html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(10,10,10,0.25);"></div>`,
   });
 }
 

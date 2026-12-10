@@ -22,11 +22,11 @@ const SIZES = {
 };
 
 // Colors per background variant — from design tokens
-// Light tagline color is ink-500 (#6B5F55) which meets WCAG AA against cream-50.
+// Light tagline color is ink-500 (#666666) which meets WCAG AA against white.
 const VARIANTS = {
-  dark:  { word: "#FBF8F3", dot: "#C4732A", tagline: "rgba(251,248,243,0.65)" },
-  light: { word: "#1A1614", dot: "#C4732A", tagline: "#6B5F55" },
-  ember: { word: "#FBF8F3", dot: "#FBF8F3", tagline: "rgba(251,248,243,0.75)" },
+  dark:  { word: "#FFFFFF", dot: "#FF6B1A", tagline: "rgba(255,255,255,0.65)" },
+  light: { word: "#0A0A0A", dot: "#FF6B1A", tagline: "#666666" },
+  ember: { word: "#FFFFFF", dot: "#FFFFFF", tagline: "rgba(255,255,255,0.75)" },
 };
 
 export function Logo({
@@ -47,9 +47,9 @@ export function Logo({
       <div
         className="font-display"
         style={{
-          fontWeight: 900,
+          fontWeight: 800,
           fontSize: s.fontSize,
-          letterSpacing: "-0.025em",
+          letterSpacing: "-0.04em",
           lineHeight: 1,
           color: v.word,
           display: "flex",
@@ -78,9 +78,9 @@ export function Logo({
         <div
           className="font-label"
           style={{
-            fontWeight: 400,
-            fontSize: Math.max(11, Math.round(s.fontSize * 0.28)),
-            letterSpacing: "0.45em",
+            fontWeight: 600,
+            fontSize: Math.max(10, Math.round(s.fontSize * 0.26)),
+            letterSpacing: "0.14em",
             textTransform: "uppercase",
             color: v.tagline,
             marginTop: Math.round(s.fontSize * 0.14),

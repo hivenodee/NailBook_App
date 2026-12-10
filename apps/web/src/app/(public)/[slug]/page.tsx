@@ -143,7 +143,7 @@ export default async function ProviderPage({ params }: Props): Promise<React.JSX
                         {provider.businessName}
                       </Heading>
                       {provider.isVerified && (
-                        <span className="inline-block font-display italic text-sm text-rust-500 border-b border-rust-500 pb-0.5">
+                        <span className="inline-flex rounded-pill bg-rust-50 px-3 py-1 font-sans text-xs font-semibold uppercase tracking-wide text-rust-500">
                           Verified
                         </span>
                       )}
@@ -203,15 +203,25 @@ export default async function ProviderPage({ params }: Props): Promise<React.JSX
             <div className="border-b border-ink-200" />
           </>
         ) : (
-          // No-cover variant: keep the original centered editorial layout
-          <div className="border-b border-ink-200 pt-12 pb-10">
-            <div className="mx-auto max-w-2xl px-6 text-center">
+          // No-cover variant: a black banner stands in for the cover photo,
+          // with the avatar overlapping its bottom edge.
+          <div className="pb-10">
+            <div className="mx-auto max-w-3xl px-4 pt-4">
+              <div
+                aria-hidden
+                className="relative h-32 sm:h-40 overflow-hidden rounded-[32px] bg-ink-900"
+              >
+                <div className="absolute -top-24 right-[-6%] h-72 w-72 rounded-pill bg-rust-400/40 blur-3xl" />
+                <div className="absolute -bottom-28 left-[-4%] h-56 w-56 rounded-pill border-[28px] border-cream-50/5" />
+              </div>
+            </div>
+            <div className="relative mx-auto max-w-2xl px-6 text-center -mt-12">
               <Avatar
                 name={provider.businessName}
                 src={provider.user.avatarUrl}
                 size="xl"
                 ring={provider.isVerified}
-                className="mx-auto h-24 w-24 text-3xl"
+                className="mx-auto h-24 w-24 text-3xl ring-4 ring-cream-50"
               />
               <p className="mt-5 text-label text-ink-500">
                 PoroBook &middot; Book online
@@ -224,7 +234,7 @@ export default async function ProviderPage({ params }: Props): Promise<React.JSX
               </Heading>
               {provider.isVerified && (
                 <p className="mt-3 inline-block">
-                  <span className="font-display italic text-sm text-rust-500 border-b border-rust-500 pb-0.5">
+                  <span className="inline-flex rounded-pill bg-rust-50 px-3 py-1 font-sans text-xs font-semibold uppercase tracking-wide text-rust-500">
                     Verified
                   </span>
                 </p>

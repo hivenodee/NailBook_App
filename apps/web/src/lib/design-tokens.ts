@@ -10,26 +10,34 @@
 
 export const tokens = {
   colors: {
+    // Palette is black, white and orange (2026-12 refresh). The scale names
+    // are kept from the earlier warm palette so call sites did not change:
+    // cream = white and light neutral surfaces, ink = neutral greys to
+    // near-black, rust = the orange accent.
     cream: {
-      50: "#FBF8F3",
-      100: "#F5EFE6",
-      200: "#EBE2D2",
+      50: "#FFFFFF",
+      100: "#F5F5F5",
+      200: "#E8E8E8",
     },
     rust: {
-      400: "#D4843D",
-      500: "#C4732A",
-      600: "#A85F1F",
+      50: "#FFF1E8",
+      // 400 is the bright orange: decoration, and text on black. Too light
+      // for white text or for text on white.
+      400: "#FF6B1A",
+      // 500 carries white text and reads on white (4.5:1).
+      500: "#D4450C",
+      600: "#B33807",
     },
     ink: {
-      100: "#E8E2DA",
-      200: "#D6CDC2",
-      300: "#9E9389",
-      500: "#6B5F55",
-      700: "#3D3530",
-      900: "#1A1614",
+      100: "#EFEFEF",
+      200: "#E2E2E2",
+      300: "#A1A1A1",
+      500: "#666666",
+      700: "#2E2E2E",
+      900: "#0A0A0A",
     },
     success: "#4A7C59",
-    warning: "#C4732A",
+    warning: "#D4450C",
     error: "#A8423A",
     // Money surfaces only: positive-money data color (chart line, credit
     // amounts, the hero booked figure). Not a status color and not the
@@ -42,8 +50,8 @@ export const tokens = {
 
   typography: {
     fontFamily: {
-      display: '"Playfair Display", Georgia, serif',
-      sans: "Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      display: '"Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+      sans: '"DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
     },
     fontSize: {
       xs:   ["0.75rem",  { lineHeight: "1rem"     }],
@@ -83,9 +91,9 @@ export const tokens = {
 
   radius: {
     none: "0",
-    sm:   "4px",
-    md:   "8px",
-    lg:   "12px",
+    sm:   "6px",
+    md:   "14px",
+    lg:   "20px",
     pill: "999px",
   },
 } as const;

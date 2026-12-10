@@ -101,9 +101,9 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen flex bg-cream-50 text-ink-900">
+    <div className="min-h-screen flex bg-cream-100 text-ink-900">
       <SidebarNav badges={badges} />
-      <div className="flex-1 lg:ml-[220px] min-h-screen pb-16 lg:pb-0">
+      <div className="flex-1 lg:ml-[244px] min-h-screen pb-16 lg:pb-0">
         <PushRegistration />
         <main className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
           <PageTransition>{children}</PageTransition>

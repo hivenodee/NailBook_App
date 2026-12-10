@@ -14,7 +14,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FBF8F3",
+          background: "#0A0A0A",
         }}
       >
         <div
@@ -22,7 +22,7 @@ export default function Icon() {
             width: 16,
             height: 16,
             borderRadius: "50%",
-            background: "#C4732A",
+            background: "#FF6B1A",
           }}
         />
       </div>

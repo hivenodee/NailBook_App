@@ -1,44 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import {
-  Playfair_Display,
-  DM_Sans,
-  Josefin_Sans,
-  Cormorant_Garamond,
-} from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import { Logo } from "@/components/ui/Logo";
 import { validateEnv } from "@/lib/env";
 import { isLandingOnly } from "@/lib/launch-mode";
 
 // Self-hosted fonts via next/font — no render-blocking external requests
-const playfair = Playfair_Display({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const josefin = Josefin_Sans({
-  subsets: ["latin"],
-  variable: "--font-label",
-  weight: ["100", "200", "300", "400", "600"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-accent",
-  weight: ["300", "400", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -61,8 +40,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "https://porobook.app",
   ),
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF8F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1614" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
   openGraph: {
     type: "website",
@@ -100,7 +79,7 @@ export default function RootLayout({
 }): React.JSX.Element {
   return (
     <ClerkProvider>
-      <html lang="en" className={`${playfair.variable} ${dmSans.variable} ${josefin.variable} ${cormorant.variable}`} suppressHydrationWarning>
+      <html lang="en" className={`${jakarta.variable} ${dmSans.variable}`} suppressHydrationWarning>
         <body>
           {children}
           <footer className="border-t border-ink-200 bg-cream-50 py-6 text-center">

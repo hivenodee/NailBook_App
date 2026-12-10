@@ -12,8 +12,8 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "hover:bg-rust-600 hover:border-rust-600",
   ),
   secondary: cn(
-    "bg-cream-50 text-ink-900 border border-ink-700",
-    "hover:border-ink-900",
+    "bg-cream-50 text-ink-900 border border-ink-900",
+    "hover:bg-ink-900 hover:text-cream-50",
   ),
   ghost: cn(
     "bg-transparent text-ink-900 border border-transparent",
@@ -22,9 +22,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-base",
-  lg: "h-14 px-7 text-lg",
+  sm: "h-9 px-5 text-sm",
+  md: "h-11 px-6 text-base",
+  lg: "h-14 px-8 text-lg",
 };
 
 export type ButtonProps = {
@@ -45,8 +45,8 @@ export function Button({
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center font-sans font-medium",
-        "rounded-md transition-all duration-200",
+        "inline-flex items-center justify-center font-sans font-semibold",
+        "rounded-pill transition-all duration-200",
         "hover:-translate-y-px",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50",
         "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0",

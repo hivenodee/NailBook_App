@@ -13,6 +13,21 @@ This is the one page that says where the project is. Update it at the end of eve
 
 The product is built. The web app (public booking, provider dashboard, onboarding wizard, Stripe Connect payouts, invite-only beta gate) is deployed and auto-deploys from `main`. What stands between today and a real provider taking a real deposit is almost all account and infrastructure work, not features: the live site still runs on Clerk's development instance and Stripe test mode, and several production services were unfinished at the last recorded check. The short code list (Section B) was worked on 2026-12-09; two items remain, B3 and the B6 merge.
 
+## Open branch: `ui/modern-refresh` (not on `main`, not live)
+
+Started 2026-12-09 on the Windows PC at the owner's request: a visual refresh to black, white and orange.
+
+- **What changed:** palette, display font (Plus Jakarta Sans), radii and shadows in the design tokens, so every page picked it up. The landing page was rebuilt (black hero stage, bento value tiles, staggered provider cards, zig-zag steps). The dashboard sidebar is a floating black panel on a grey canvas. Provider pages without a cover photo get a black banner. No routes, copy, data or booking logic changed.
+- **Checked:** web type check and 94 tests pass. Landing, explore, provider page, booking step 1 and four dashboard pages looked right in a desktop browser. **Not checked:** phone widths, onboarding, emails (they have their own colors).
+- **To ship:** look at the Vercel preview for the branch, then merge to `main`.
+- `CLAUDE.md` UI rules 21, 23, 24 and the note at the top of `docs/ui-guidelines.md` describe the new look; the rest of `ui-guidelines.md` sections 1 and 4 is stale.
+
+## Local development on the Windows PC
+
+- `powershell -ExecutionPolicy Bypass -File scripts\dev-windows.ps1` starts Redis (in WSL Ubuntu), the web app with hot reload, and the worker. Add `-Fast` to serve a production build (much quicker pages, no hot reload).
+- The old Upstash dev database in the env files no longer resolves and made every API call wait about 8 seconds. `REDIS_URL` and `REDIS_TOKEN` are commented out in `apps/web/.env.local` on the PC. **The Mac's copy still has them**: comment them out there too.
+- Local runs use the production database. Card bookings do not confirm locally because the Stripe CLI is not installed to forward webhooks.
+
 ## What was checked on 2026-12-09
 
 | Check | Result |

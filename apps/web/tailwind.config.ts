@@ -8,16 +8,16 @@ const config: Config = {
       colors: {
         // Brand — the only actual color
         ember: {
-          DEFAULT: "#C8722A",
-          deep: "#A85A1E",
-          light: "#E8943A",
-          glow: "#E8943A",
-          subtle: "rgba(200,114,42,0.08)",
-          border: "rgba(200,114,42,0.25)",
+          DEFAULT: "#D4450C",
+          deep: "#B33807",
+          light: "#FF6B1A",
+          glow: "#FF6B1A",
+          subtle: "rgba(255,107,26,0.08)",
+          border: "rgba(255,107,26,0.3)",
         },
         gold: {
-          DEFAULT: "#B8862A",
-          light: "#D4A84B",
+          DEFAULT: "#FF6B1A",
+          light: "#FF8A47",
         },
         // CSS-variable-driven surfaces (auto-switch with .dark)
         surface: {
@@ -74,17 +74,20 @@ const config: Config = {
         "grid-6": "48px",
       },
       boxShadow: {
-        soft: "0 2px 8px rgba(0, 0, 0, 0.06)",
-        card: "0 1px 4px rgba(0, 0, 0, 0.04)",
-        elevated: "0 8px 24px rgba(0, 0, 0, 0.12)",
-        "ember-glow": "0 0 24px rgba(200, 114, 42, 0.08)",
+        soft: "0 4px 16px rgba(10, 10, 10, 0.06)",
+        card: "0 1px 3px rgba(10, 10, 10, 0.05)",
+        elevated: "0 16px 40px rgba(10, 10, 10, 0.12)",
+        float: "0 24px 60px -12px rgba(10, 10, 10, 0.22)",
+        "ember-glow": "0 0 24px rgba(255, 107, 26, 0.12)",
       },
       fontFamily: {
         display: [
           "var(--font-display)",
-          "Playfair Display",
-          "Georgia",
-          "serif",
+          "Plus Jakarta Sans",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "sans-serif",
         ],
         sans: [
           "var(--font-sans)",
@@ -95,22 +98,21 @@ const config: Config = {
           "sans-serif",
         ],
         label: [
-          "var(--font-label)",
-          "Josefin Sans",
+          "var(--font-sans)",
+          "DM Sans",
           "sans-serif",
         ],
         accent: [
-          "var(--font-accent)",
-          "Cormorant Garamond",
-          "Georgia",
-          "serif",
+          "var(--font-display)",
+          "Plus Jakarta Sans",
+          "sans-serif",
         ],
       },
       borderRadius: {
         // Semantic
-        card: "16px",
-        button: "12px",
-        input: "10px",
+        card: "20px",
+        button: "999px",
+        input: "14px",
         badge: "20px",
         // Token scale
         ...tokens.radius, // none, sm, md, lg, pill

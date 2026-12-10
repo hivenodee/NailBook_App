@@ -2,32 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* PoroBook Design System — Light-first
-   Research basis: GlossGenius, Fresha, Fenty Beauty, Sephora */
+/* PoroBook Design System: black, white and orange (2026-12 refresh) */
 
 :root {
   /* Surfaces — light mode defaults */
-  --bg-base:        #FAFAF8;
-  --bg-surface:     #F4F2EE;
+  --bg-base:        #FFFFFF;
+  --bg-surface:     #F5F5F5;
   --bg-card:        #FFFFFF;
-  --bg-elevated:    #F9F7F4;
-  --bg-border:      #E8E4DC;
-  --bg-muted:       #D4D0C8;
+  --bg-elevated:    #FAFAFA;
+  --bg-border:      #E2E2E2;
+  --bg-muted:       #CFCFCF;
 
   /* Text — light mode */
-  --text-primary:   #1A1A1A;
+  --text-primary:   #0A0A0A;
   --text-secondary: #666666;
   --text-tertiary:  #999999;
   --text-inverse:   #FFFFFF;
 
   /* Brand — identical in both modes */
-  --ember:          #C8722A;
-  --ember-deep:     #A85A1E;
-  --ember-light:    #E8943A;
-  --ember-subtle:   rgba(200, 114, 42, 0.08);
-  --ember-border:   rgba(200, 114, 42, 0.25);
-  --gold:           #B8862A;
-  --gold-bg:        rgba(184, 134, 42, 0.1);
+  --ember:          #D4450C;
+  --ember-deep:     #B33807;
+  --ember-light:    #FF6B1A;
+  --ember-subtle:   rgba(255, 107, 26, 0.08);
+  --ember-border:   rgba(255, 107, 26, 0.3);
+  --gold:           #FF6B1A;
+  --gold-bg:        rgba(255, 107, 26, 0.1);
 
   /* Status */
   --success:        #3B7A2A;
@@ -47,14 +46,21 @@ html {
     background-color: var(--bg-base);
     color: var(--text-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 250ms ease, color 250ms ease;
   }
 
+  /* Display face is a sans now, so headings need weight and tight tracking
+     by default. In the base layer so any font-weight utility still wins. */
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
   ::selection {
-    background: rgba(200, 114, 42, 0.2);
+    background: rgba(255, 107, 26, 0.25);
     color: var(--text-primary);
   }
 
@@ -70,7 +76,7 @@ html {
   input[type="date"]::-webkit-calendar-picker-indicator,
   input[type="time"]::-webkit-calendar-picker-indicator,
   input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-    filter: invert(38%) sepia(7%) saturate(550%) hue-rotate(346deg) brightness(91%) contrast(85%);
+    filter: invert(40%);
     cursor: pointer;
     opacity: 0.8;
   }
@@ -84,32 +90,33 @@ html {
 @layer components {
   /* Typography utilities */
   .text-display {
-    font-family: var(--font-display), serif;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
   .text-heading {
-    font-family: var(--font-display), serif;
+    font-family: var(--font-display), sans-serif;
     font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.2;
   }
   .text-label {
-    font-family: var(--font-label), sans-serif;
-    font-weight: 200;
-    letter-spacing: 0.4em;
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-size: 10px;
+    font-size: 11px;
   }
   .text-body {
     font-family: var(--font-sans), sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
     color: var(--text-secondary);
   }
   .text-accent {
-    font-family: var(--font-accent), serif;
-    font-style: italic;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 600;
   }
   .text-ember-gradient {
     @apply bg-gradient-to-r from-ember to-gold bg-clip-text text-transparent;
@@ -163,7 +170,7 @@ html {
   }
   .card-hover:hover {
     border-color: var(--ember-border);
-    box-shadow: 0 0 24px rgba(200, 114, 42, 0.08);
+    box-shadow: 0 0 24px rgba(255, 107, 26, 0.12);
   }
 
   .masonry-grid {
@@ -208,8 +215,8 @@ html {
   }
 
   .leaflet-popup-content-wrapper {
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(10, 10, 10, 0.08);
     border: 1px solid var(--bg-border);
     background-color: var(--bg-card);
     color: var(--text-primary);

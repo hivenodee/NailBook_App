@@ -1,5 +1,7 @@
 # Porobook UI Guidelines
 
+> **2026-12-09: the look changed.** The palette is now black, white and orange, the display face is Plus Jakarta Sans, buttons are pills, and the dashboard sidebar is a black panel with an orange active pill. Sections 1, 4 and the Sidebar Navigation part of 5 below still describe the earlier warm, serif look and are stale. Current values are in `apps/web/src/lib/design-tokens.ts`, `apps/web/tailwind.config.ts` and `apps/web/src/styles/globals.css`; the landing page (`apps/web/src/app/page.tsx`) is the reference for layout. The interaction rules in the rest of this file still hold.
+
 This file defines non-negotiable UI/UX rules for Porobook.
 Any UI implementation must follow these principles. If a UI decision conflicts with these principles, the decision is wrong.
 
